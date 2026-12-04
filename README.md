@@ -9,6 +9,8 @@ reimbursement regimes. An authenticated HTTP API lets simulated banks use it, ea
 to its own customers. All money, people and banks are fictional. Nothing connects to a bank,
 a payment scheme or real customer data.
 
+A one-page summary for bank and fintech teams: [brief-for-banks.md](docs/brief-for-banks.md).
+
 ## Results in short
 
 Seed 7 in detail, plus a spread over seeds 1 to 10:
@@ -64,6 +66,7 @@ is an assumption, and the results file lists all of them.
 | `src/echtzeit/iso20022/` | Building and parsing `pacs.008` and `pacs.002` messages, and IBAN, BIC and UETR checks. |
 | `src/echtzeit/api/` | The HTTP API: endpoints, API keys and roles, rate limits, and the launcher with its TLS and key checks. |
 | `tests/` | The pytest suite, one file per module area, plus shared fixtures (`conftest.py`, `helpers.py`). |
+| `docs/brief-for-banks.md` | A one-page summary for bank and fintech teams. |
 | `docs/design/` | Design notes: holds and tracing, scenarios and scoring, liability regimes, threat model. |
 | `docs/results/` | The generated results for seed 7. Produced by `echtzeit.scenario_report`; not edited by hand. |
 | `.github/workflows/` | CI: lint, tests on Python 3.12 to 3.14 (plain and encrypted database), `bandit` and `pip-audit`. |
