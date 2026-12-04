@@ -22,9 +22,9 @@ evidence about real fraud, real detection rates or real recovery rates.
 | Normal payments blocked | 0 | 0 | 0 | 0 |
 | Normal payments held back by the receiving bank | 0 | 0 | 0 | 6 |
 | Normal payments refused by the bank | 38 | 23 | 23 | 21 |
-| Assessment time p50 | n/a | 0.90 ms | 0.90 ms | 0.89 ms |
-| Assessment time p95 | n/a | 1.16 ms | 1.19 ms | 1.17 ms |
-| Assessment time p99 | n/a | 1.36 ms | 1.39 ms | 1.35 ms |
+| Assessment time p50 | n/a | 0.86 ms | 0.87 ms | 0.86 ms |
+| Assessment time p95 | n/a | 1.08 ms | 1.11 ms | 1.11 ms |
+| Assessment time p99 | n/a | 1.24 ms | 1.24 ms | 1.27 ms |
 | Ledger invariants hold | yes | yes | yes | yes |
 
 Recovered money is what holds stopped along the traced path after the victim's report,
@@ -251,7 +251,7 @@ system-wide tracing; this understates what cooperating banks may recover.
 
 - `UK_PSR` is applied as a what-if: the real scheme covers sterling Faster Payments and
   CHAPS. Cap and excess are converted at the ECB rate of 2026-11-24 (£0.83700 per €1).
-- `EU_PSR_PROVISIONAL` follows the Council's position at first reading (21 October 2026),
+- `EU_PSR_PROVISIONAL` follows the Council's position at first reading (29 October 2026),
   which is not in force. Under its art. 87(3) the payer's bank refunds when it cannot show
   that both banks monitored the payment. Only `FULL_CHAIN` has the receiving bank screen
   incoming payments, so under the other policies that rule decides every case; the

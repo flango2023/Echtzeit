@@ -12,10 +12,11 @@ Regimes in version 1:
   simulated euro payments were UK payments, with the sterling cap and excess converted at a
   fixed ECB reference rate. That is a what-if, not a statement about any real case.
 * EU_PSR_PROVISIONAL: the EU Payment Services Regulation as in the Council's position at first
-  reading (document 8543/26, 21 October 2026). Not adopted and not in force when checked.
+  reading (document 8543/26 of 21 October 2026, adopted by the Council on 29 October 2026).
+  The Regulation itself was not adopted and not in force when checked.
   Modelled rules: transaction monitoring by both PSPs (art. 87(3)), refusal of instant payments
   under justified suspicion (art. 68(2)), the consumer refund for PSP impersonation (art. 60)
-  and the definition of authorisation (art. 50(1a)).
+  and the definition of unauthorised transactions (art. 50(2)).
 * NO_REFUND: no reimbursement rule. The victim bears the loss. This stands in for markets
   without a refund rule.
 * BR_MED: Brazil's Pix Special Return Mechanism with funds recovery (Resolução BCB 493/2025
@@ -185,9 +186,12 @@ EU_PSR_PROVISIONAL = Regime(
             "refuse an instant payment, otherwise the payer bears no loss; an unusual order is "
             "not by itself such a reason (art. 68(4)). Art. 60: full refund to a consumer "
             "manipulated through channels attributed to its PSP, within 15 business days, unless "
-            "the consumer acted fraudulently or with gross negligence. Art. 50(1a): only "
-            "transactions initiated or modified by a third party are unauthorised. Art. 27(1): "
-            "articles 60, 68 and 87 are not among those business users may contract out of",
+            "the consumer acted fraudulently or with gross negligence. Art. 50(2): a transaction "
+            "initiated or modified by a third party without the payer's consent is deemed "
+            "unauthorised (8221/26: art. 49(1a)). Art. 27(1): articles 50(2), 60, 68 and 87 are "
+            "not among those business users may contract out of. Art. 82(1): a PSP that pays "
+            "under arts. 57, 58, 60, 68(2), 73(3), 79, 80 or 87 has recourse against the PSP the "
+            "liability is attributable to",
         ),
         Source(
             "Council of the EU, final compromise text, document 8221/26 of 17 April 2026, and "
@@ -205,8 +209,8 @@ EU_PSR_PROVISIONAL = Regime(
     ),
     notes=(
         (
-            "Not in force: the Council adopted its first-reading position on 21 October 2026; "
-            "the Parliament's second reading was not confirmed in the sources read."
+            "Not in force: the Council adopted its first-reading position on 29 October 2026 "
+            "(list of 'A' items 14536/26); the Parliament's second reading was still pending."
         ),
         (
             "Interpretation: a payment the PSP's own monitoring warned about counts as "
@@ -219,8 +223,9 @@ EU_PSR_PROVISIONAL = Regime(
             "project's, not the Regulation's."
         ),
         (
-            "Who finally carries a refund between the two PSPs is not set out in the articles "
-            "read; the payer's PSP pays it here."
+            "Art. 82(1) gives the paying PSP recourse against the PSP the liability is "
+            "attributable to, for example a payee's PSP that did not monitor. That recourse is "
+            "not modelled: the payer's PSP keeps the loss here."
         ),
     ),
 )
@@ -260,8 +265,9 @@ BR_MED = Regime(
             True,
             "receiving PSP blocks the requested amount or the available balance (art. 41-D); "
             "funds recovery started by the payer's PSP on well-founded suspicion of fraud after "
-            "the payer's complaint (art. 78-N); in effect on publication, 29 August 2025, with "
-            "one paragraph revoked from 2 February 2026 (art. 4)",
+            "the payer's complaint (art. 78-N); in effect on publication, 29 August 2025; funds "
+            "recovery optional from 23 November 2025 and mandatory for transactional-account "
+            "providers from 2 February 2026 (art. 121)",
         ),
         Source(
             "Banco Central do Brasil, Manual Operacional do DICT, version 8.5, section 20",

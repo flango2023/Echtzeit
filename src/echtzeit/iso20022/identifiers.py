@@ -1,8 +1,9 @@
 """Identifier helpers: IBAN, BIC, UETR.
 
-Generated IBANs and BICs have valid formats and check digits but belong to no real bank.
-`FICTIONAL_BANK_CODE` and `FICTIONAL_BIC` are placeholders. They are not registered
-anywhere, and nobody has checked that no real institution uses them.
+Generated IBANs and BICs have valid formats and check digits. `FICTIONAL_BANK_CODE` and
+`FICTIONAL_BIC` are placeholders, not registered by this project. Public lookup pages listed no
+institution for them on 4 December 2026 (see the README, Ethics); SWIFT's own directory was not
+checked.
 """
 
 import re

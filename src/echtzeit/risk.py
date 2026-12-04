@@ -1,7 +1,8 @@
 """Transparent, rule-based risk score for an outgoing instant payment.
 
-The score is computed on the sending side before the payment is made, as an instant payment
-cannot be recalled afterwards. Every rule adds points and a readable reason. The total gives
+The score is computed on the sending side before the payment is made, because once an instant
+payment is credited the sending bank cannot take it back on its own; a recall is only a
+request to the payee's bank. Every rule adds points and a readable reason. The total gives
 one of three decisions: allow, warn (the payer is told and decides) or block.
 
 The signals are generic and widely published (new payee, unusual amount, payee-name check,

@@ -9,7 +9,8 @@ reimbursement regimes. An authenticated HTTP API lets simulated banks use it, ea
 to its own customers. All money, people and banks are fictional. Nothing connects to a bank,
 a payment scheme or real customer data.
 
-A one-page summary for bank and fintech teams: [brief-for-banks.md](docs/brief-for-banks.md).
+A one-page summary for bank and fintech teams: [brief-for-banks.md](docs/brief-for-banks.md)
+(also as [PDF](docs/brief-for-banks.pdf)).
 
 ## Results in short
 
@@ -39,7 +40,9 @@ the no-refund baseline, which recovers only from the first receiving account.
 Under the EU Payment Services Regulation as the Council adopted it at first reading (not in
 force), the victim's bank carries every loss unless both banks monitored the payment
 (art. 87(3)). Only `FULL_CHAIN` has the receiving bank screen incoming payments; there the
-rules on suspicion (art. 68) and impersonation (art. 60) decide instead.
+rules on suspicion (art. 68) and impersonation (art. 60) decide instead. The victim's bank
+may then claim the money back from a bank to which the liability is attributable (art. 82(1));
+that recourse is not modelled.
 
 Checked against real, published figures (details in the results file):
 
@@ -50,9 +53,11 @@ Checked against real, published figures (details in the results file):
   sending-side scoring loses more (median 25.4% of scam money, against 17.8%), because the
   amount rules fire less often. Screening incoming payments still keeps the median loss at
   0.3%.
-- The simulated UK regime reimburses 97% of the money in covered claims, against 88% in the
-  PSR's dashboard. Treating an ignored warning as gross negligence would reject most covered
-  claims in the scored policies, against 3% in reality.
+- The simulated UK regime reimburses 97% of the money in covered claims. The PSR's dashboard
+  reports 88% of all money lost to APP scams reimbursed, a wider base, so the two are not
+  directly comparable. Treating an ignored warning as gross negligence would reject most
+  covered claims in the scored policies; the PSR reports 3% of all claims rejected for lack of
+  care.
 
 These numbers are not evidence about real fraud. The same author wrote the scenarios and the
 risk rules, so the results are circular by construction. Every probability, delay and amount
@@ -66,7 +71,7 @@ is an assumption, and the results file lists all of them.
 | `src/echtzeit/iso20022/` | Building and parsing `pacs.008` and `pacs.002` messages, and IBAN, BIC and UETR checks. |
 | `src/echtzeit/api/` | The HTTP API: endpoints, API keys and roles, rate limits, and the launcher with its TLS and key checks. |
 | `tests/` | The pytest suite, one file per module area, plus shared fixtures (`conftest.py`, `helpers.py`). |
-| `docs/brief-for-banks.md` | A one-page summary for bank and fintech teams. |
+| `docs/brief-for-banks.md`, `.pdf` | A one-page summary for bank and fintech teams; the PDF is printed from the Markdown file. |
 | `docs/design/` | Design notes: holds and tracing, scenarios and scoring, liability regimes, threat model. |
 | `docs/results/` | The generated results for seed 7. Produced by `echtzeit.scenario_report`; not edited by hand. |
 | `.github/workflows/` | CI: lint, tests on Python 3.12 to 3.14 (plain and encrypted database), `bandit` and `pip-audit`. |
@@ -488,9 +493,16 @@ Do not expose this code to a network or use it with real money or real customer 
 
 ## Ethics
 
-- All accounts, names, IBANs, BICs and amounts are fictional. IBANs and BICs have valid check
-  digits or format but belong to no real bank. Nobody has verified that no real institution
-  uses the placeholder values.
+- All accounts, names, IBANs, BICs and amounts are fictional. Generated IBANs use bank code
+  00000000, and the BICs are ECHTDEFF and ECHTDEF1 to ECHTDEF3. On 4 December 2026 the public
+  lookup pages of Wise (BICs) and iban-ermitteln.de (German bank codes) listed none of them,
+  while real control values were found. That is not a check against SWIFT's own directory.
+- Echtzeit is an independent educational project. It is not affiliated with or endorsed by
+  the EPC, the EBA, the ECB, the Payment Systems Regulator, the Council of the EU, the Banco
+  Central do Brasil, ISO or SWIFT, whose documents are cited as sources only. Scheme and
+  product names (SEPA Instant, Pix, ISO 20022, SQLCipher) belong to their owners and are used
+  descriptively. Nothing here is legal, regulatory or compliance advice, and the software comes
+  without warranty (see LICENSE).
 - The scam scenarios are synthetic. Results from synthetic data say nothing about how well a
   method would detect real fraud, and the project does not claim they do.
 - The scenarios describe fraud patterns at the level already published by the EPC. The risk
@@ -517,8 +529,9 @@ code from them is copied into the repository.
   statements PS23/3 (para. 2.21 on payments inside one bank) and PS24/7, the APP scams
   overview and the policy clarifications page, for the UK regime.
 - Council of the EU: position at first reading on the Payment Services Regulation (document
-  8543/26, 21 October 2026), the final compromise text (8221/26) and the press release of 27
-  November 2025, for the EU regime (art. 27, 50, 60, 68, 73 and 87).
+  8543/26 of 21 October 2026, adopted 29 October 2026 per the list of 'A' items 14536/26), the
+  final compromise text (8221/26) and the press release of 27 November 2025, for the EU regime
+  (art. 27, 50, 60, 68, 73, 82 and 87).
 - ECB euro foreign exchange reference rate GBP/EUR of 24 November 2026, for converting the UK
   cap and excess.
 - EBA and ECB, 2025 Report on payment fraud, and the PSR's APP scams reimbursement dashboard

@@ -16,8 +16,8 @@ recovered under four policies, and what does that cost normal customers?
 
 The freeze in `SENDER_AND_RECEIVER` acts when the money tries to leave the account. The
 incoming screen in `FULL_CHAIN` acts when it arrives, which is the moment art. 73(3) of the EU
-Payment Services Regulation addresses (Council position at first reading, 21 October 2026,
-not in force). Under that article the payee's PSP may hold back suspicious funds and return
+Payment Services Regulation addresses (Council position at first reading, adopted 29 October
+2026, not in force). Under that article the payee's PSP may hold back suspicious funds and return
 them, and must when the reasons are clear and incontrovertible. `FULL_CHAIN` is also the only
 policy in which both banks monitor, which EU art. 87(3) asks for (see
 [liability.md](liability.md)).

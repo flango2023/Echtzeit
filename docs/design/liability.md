@@ -12,7 +12,7 @@ victim's bank (sending PSP) or the bank that holds the first mule's account (rec
 
 | Rule | `UK_PSR` | `EU_PSR_PROVISIONAL` | `NO_REFUND` | `BR_MED` |
 |---|---|---|---|---|
-| Status | in force since 7 October 2024 | Council position at first reading of 21 October 2026, not in force | baseline | in force; funds recovery since 29 August 2025 |
+| Status | in force since 7 October 2024 | Council position at first reading, adopted 29 October 2026, not in force | baseline | in force; funds recovery optional from 23 November 2025, mandatory from 2 February 2026 |
 | Who is protected | consumers, microenterprises (and charities, not simulated) | every payer for art. 87 and 68; consumers for art. 60 | nobody | nobody: MED returns blocked money, no PSP pays for the loss |
 | What moves the loss | any APP scam | a PSP that did not monitor (art. 87(3)); a payment executed despite justified suspicion (art. 68(2)); PSP impersonation through the PSP's channels (art. 60) | – | – |
 | Cap per claim | £85,000 | none | – | – |
@@ -39,20 +39,22 @@ clarifications page. The clarifications settle three details used here:
 
 - With mule accounts, only the payment from the victim to the first mule is in scope, and the
   first mule's PSP is the receiving PSP.
-- Payments that stay inside one bank ("on us") are outside the PSR's powers, because they do
-  not run through a payment system designated to it; the PSR expects banks to reimburse them
-  in the same way ([PS23/3](https://www.psr.org.uk/publications/policy-statements/ps233-fighting-authorised-push-payment-fraud-a-new-reimbursement-requirement/),
-  para. 2.21). The simulation therefore always places mule accounts at another bank.
 - Repatriated funds are shared between the PSPs by their split, and PSPs should not keep more
   than their losses.
 - When the sending PSP does not deduct the excess, the receiving PSP may lower its
   contribution by 50% of the maximum excess (£50).
 
+Payments that stay inside one bank ("on us") are outside the PSR's powers, because they do not
+run through a payment system designated to it; the PSR expects banks to reimburse them in the
+same way ([PS23/3](https://www.psr.org.uk/publications/policy-statements/ps233-fighting-authorised-push-payment-fraud-a-new-reimbursement-requirement/),
+para. 2.21). The simulation therefore always places mule accounts at another bank.
+
 EU: the legal text, read directly. The Council's position at first reading on the Payment
-Services Regulation (document 8543/26, 21 October 2026) is the basis. The final compromise
-text (8221/26, 17 April 2026) contains the same rules under earlier article numbers. The
-Regulation is not in force, and the Parliament's second reading was not confirmed in the
-sources read. The rules modelled:
+Services Regulation (document 8543/26 of 21 October 2026, adopted by the Council on
+29 October 2026 according to the list of 'A' items 14536/26) is the basis. The final
+compromise text (8221/26, 17 April 2026) contains the same rules under earlier article
+numbers. The Regulation is not in force, and the Parliament's second reading was still
+pending when checked. The rules modelled:
 
 - Art. 87(3). The payer's PSP must monitor before executing a payment. The payee's PSP must
   monitor before making the funds available. A PSP that does not is liable to the payer. If
@@ -66,9 +68,12 @@ sources read. The rules modelled:
   communication channels attributed to that PSP, is refunded in full within 15 business days.
   The consumer must have notified the PSP and reported to the police. The refund is refused
   only if the PSP proves fraud or gross negligence by the consumer.
-- Art. 50(1a). A transaction is unauthorised only if a third party initiated or modified it.
-- Art. 27(1). Business users may contract out of several articles, but not of 50(1a), 60, 68
+- Art. 50(2) (8221/26: art. 49(1a)). A transaction initiated or modified by a third party
+  without the payer's consent is deemed unauthorised.
+- Art. 27(1). Business users may contract out of several articles, but not of 50(2), 60, 68
   or 87.
+- Art. 82(1). A PSP that pays under these articles has recourse against the PSP or
+  intermediary the liability is attributable to.
 - Art. 73(3). It lets the payee's PSP hold back and return suspicious incoming funds, and
   requires it when the case is clear and incontrovertible. The decision may not rest solely on
   the payee-name check. The `FULL_CHAIN` policy's incoming screen follows this; its rules and
@@ -80,7 +85,8 @@ Brazil (both from the Banco Central do Brasil, read directly):
   blocks the amount requested or, if smaller, the available balance, immediately after the
   notification (art. 41-D). The payer's PSP starts funds recovery when there is well-founded
   suspicion of fraud after the payer's complaint (art. 78-N). The resolution took effect on
-  publication, with one paragraph revoked from 2 February 2026 (art. 4).
+  publication, 29 August 2025 (art. 4). Funds recovery could be offered from 23 November 2025
+  and is mandatory for transactional-account providers from 2 February 2026 (art. 121).
 - Manual Operacional do DICT, version 8.5, section 20. The DICT builds a tracking graph from
   the contested payment and selects the most likely path. Every prioritised receiving PSP
   blocks at once up to the available balance, and blocks again when new money arrives.
@@ -104,11 +110,11 @@ Brazil (both from the Banco Central do Brasil, read directly):
 - EU art. 60: whether the simulated fraudsters used channels attributed to the bank, such as
   a spoofed number, is unknown. The default assumes they did, and a sensitivity check assumes
   they did not.
-- EU art. 50(1a): an invoice whose IBAN was changed was paid by the payer from a forged
+- EU art. 50(2): an invoice whose IBAN was changed was paid by the payer from a forged
   document. The payment order itself was not initiated or modified by a third party, so the
   payment is authorised.
-- EU: the articles read do not say which PSP finally carries a refund when the payee's PSP
-  failed to monitor. The payer's PSP pays it here.
+- EU art. 82(1): the payer's PSP could claim back a refund from a payee's PSP that failed to
+  monitor. That recourse is not modelled, so the payer's PSP keeps the loss here.
 - When a UK refund has an odd cent, the sending PSP carries it. Recovered money is shared by
   integer division, so the receiving PSP can end up a few cents above the sending PSP in totals.
 

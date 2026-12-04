@@ -349,7 +349,7 @@ def render_liability(results: list[SimulationResult]) -> list[str]:
             f"  CHAPS. Cap and excess are converted at the ECB rate of {ECB_RATE_DATE} "
             f"(£{ECB_GBP_PER_EUR} per €1)."
         ),
-        "- `EU_PSR_PROVISIONAL` follows the Council's position at first reading (21 October 2026),",
+        "- `EU_PSR_PROVISIONAL` follows the Council's position at first reading (29 October 2026),",
         "  which is not in force. Under its art. 87(3) the payer's bank refunds when it cannot show",
         "  that both banks monitored the payment. Only `FULL_CHAIN` has the receiving bank screen",
         "  incoming payments, so under the other policies that rule decides every case; the",

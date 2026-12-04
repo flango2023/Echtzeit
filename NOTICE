@@ -3,3 +3,9 @@ Copyright 2026 Richard Schmitz
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Redistributions must keep this NOTICE file, as section 4(d) of the license requires.
+
+Optional dependency, not included in this repository: SQLCipher Community Edition, installed
+through the sqlcipher3 package. SQLCipher is Copyright (c) 2008-2026, ZETETIC, LLC, licensed
+under a BSD-style license (https://github.com/sqlcipher/sqlcipher/blob/master/LICENSE.md), and
+is a registered trademark of Zetetic, LLC. Anyone who distributes a build that includes it must
+reproduce its copyright notice, license conditions and disclaimer.
