@@ -9,7 +9,9 @@ from echtzeit.liability import (
     NO_REFUND,
     REGIMES,
     UK_PSR,
+    US_REG_E,
     Assumptions,
+    Status,
     allocate,
     gbp_pence_to_eur_cents,
     totals,
@@ -274,3 +276,19 @@ def test_eu_a_case_screened_by_the_payees_bank_meets_art_87():
     assert a.reason.startswith("art. 60")
     business = replace(screened, kind="INVOICE_IBAN_CHANGE", victim_type="OTHER_BUSINESS")
     assert not allocate(business, EU_PSR_PROVISIONAL, DEFAULT).covered
+
+
+def test_us_rules_leave_an_authorised_scam_with_the_victim():
+    """Regulation E covers transfers initiated by someone other than the consumer; in these
+    scams the victim initiates the payment, so nothing is refunded (12 CFR 1005.2(m))."""
+    assert US_REG_E in REGIMES and US_REG_E.status is Status.IN_FORCE
+    assert any(s.primary and "ecfr.gov" in s.url for s in US_REG_E.sources)
+    for c in (
+        case(),
+        case(recovered_cents=120_000),
+        case(kind="INVOICE_IBAN_CHANGE", victim_type="MICROENTERPRISE"),
+        case(decision="WARN", warned_and_ignored=True, reasons=["FRESH_RECEIVER"]),
+    ):
+        us, none = allocate(c, US_REG_E, DEFAULT), allocate(c, NO_REFUND, DEFAULT)
+        assert not us.covered and us.refunded_cents == 0
+        assert (us.victim_cents, us.loss_cents) == (none.victim_cents, none.loss_cents)

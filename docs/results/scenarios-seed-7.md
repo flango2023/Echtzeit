@@ -22,9 +22,9 @@ evidence about real fraud, real detection rates or real recovery rates.
 | Normal payments blocked | 0 | 0 | 0 | 0 |
 | Normal payments held back by the receiving bank | 0 | 0 | 0 | 6 |
 | Normal payments refused by the bank | 38 | 23 | 23 | 21 |
-| Assessment time p50 | n/a | 0.86 ms | 0.87 ms | 0.86 ms |
-| Assessment time p95 | n/a | 1.08 ms | 1.11 ms | 1.11 ms |
-| Assessment time p99 | n/a | 1.24 ms | 1.24 ms | 1.27 ms |
+| Assessment time p50 | n/a | 0.89 ms | 0.89 ms | 0.89 ms |
+| Assessment time p95 | n/a | 1.17 ms | 1.17 ms | 1.16 ms |
+| Assessment time p99 | n/a | 1.40 ms | 1.36 ms | 1.39 ms |
 | Ledger invariants hold | yes | yes | yes | yes |
 
 Recovered money is what holds stopped along the traced path after the victim's report,
@@ -55,6 +55,7 @@ Minimum / median / maximum over the seeds, for each policy.
 | Banks bear under EU_PSR_PROVISIONAL, share of attempted | 52.2% / 75.0% / 87.5% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.0% / 10.4% |
 | Victims bear under NO_REFUND, share of attempted | 52.2% / 75.0% / 87.5% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.9% / 10.4% |
 | Victims bear under BR_MED, share of attempted | 49.3% / 63.0% / 82.7% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.8% / 10.4% |
+| Victims bear under US_REG_E, share of attempted | 52.2% / 75.0% / 87.5% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.9% / 10.4% |
 
 Ledger invariants held in every run: yes.
 
@@ -95,6 +96,7 @@ Every other setting is unchanged.
 | Banks bear under EU_PSR_PROVISIONAL, share of attempted | 64.9% / 73.6% / 84.6% | 14.7% / 25.4% / 35.7% | 0.0% / 11.1% / 20.3% | 0.0% / 0.3% / 7.4% |
 | Victims bear under NO_REFUND, share of attempted | 64.9% / 73.6% / 84.6% | 14.7% / 25.4% / 35.7% | 0.0% / 11.1% / 20.3% | 0.0% / 0.3% / 7.4% |
 | Victims bear under BR_MED, share of attempted | 42.5% / 61.1% / 75.8% | 14.6% / 25.4% / 35.7% | 0.0% / 11.1% / 20.3% | 0.0% / 0.3% / 7.3% |
+| Victims bear under US_REG_E, share of attempted | 64.9% / 73.6% / 84.6% | 14.7% / 25.4% / 35.7% | 0.0% / 11.1% / 20.3% | 0.0% / 0.3% / 7.4% |
 
 Ledger invariants held in every run: yes.
 
@@ -258,6 +260,9 @@ system-wide tracing; this understates what cooperating banks may recover.
   sensitivity table applies the EU rules as if receiving banks had screened.
 - `BR_MED` is applied as a what-if to euro payments. It returns blocked money and makes
   no bank pay for the loss.
+- `US_REG_E` is applied as a what-if to euro payments. Regulation E protects consumers
+  against transfers initiated by someone else; in every simulated scam the victim initiates
+  the payment, so no bank pays and the result equals `NO_REFUND`.
 - Invoice scams hit businesses. Whether a business counts as a microenterprise is an
   assumption (`microenterprise_share`).
 
@@ -267,18 +272,22 @@ system-wide tracing; this understates what cooperating banks may recover.
 | NONE | EU_PSR_PROVISIONAL | first receiving account only | 24 | 24 | €74,651.69 | €0.00 | €74,651.69 | €0.00 |
 | NONE | NO_REFUND | first receiving account only | 24 | 0 | €74,651.69 | €74,651.69 | €0.00 | €0.00 |
 | NONE | BR_MED | along the traced path | 24 | 0 | €62,732.37 | €62,732.37 | €0.00 | €0.00 |
+| NONE | US_REG_E | first receiving account only | 24 | 0 | €74,651.69 | €74,651.69 | €0.00 | €0.00 |
 | SENDER_ONLY | UK_PSR | first receiving account only | 9 | 6 | €22,900.51 | €10,109.76 | €6,395.37 | €6,395.38 |
 | SENDER_ONLY | EU_PSR_PROVISIONAL | first receiving account only | 9 | 9 | €22,900.51 | €0.00 | €22,900.51 | €0.00 |
 | SENDER_ONLY | NO_REFUND | first receiving account only | 9 | 0 | €22,900.51 | €22,900.51 | €0.00 | €0.00 |
 | SENDER_ONLY | BR_MED | along the traced path | 9 | 0 | €22,900.51 | €22,900.51 | €0.00 | €0.00 |
+| SENDER_ONLY | US_REG_E | first receiving account only | 9 | 0 | €22,900.51 | €22,900.51 | €0.00 | €0.00 |
 | SENDER_AND_RECEIVER | UK_PSR | first receiving account only | 9 | 6 | €5,975.09 | €3,577.05 | €1,199.02 | €1,199.02 |
 | SENDER_AND_RECEIVER | EU_PSR_PROVISIONAL | first receiving account only | 9 | 9 | €5,975.09 | €0.00 | €5,975.09 | €0.00 |
 | SENDER_AND_RECEIVER | NO_REFUND | first receiving account only | 9 | 0 | €5,975.09 | €5,975.09 | €0.00 | €0.00 |
 | SENDER_AND_RECEIVER | BR_MED | along the traced path | 9 | 0 | €5,975.09 | €5,975.09 | €0.00 | €0.00 |
+| SENDER_AND_RECEIVER | US_REG_E | first receiving account only | 9 | 0 | €5,975.09 | €5,975.09 | €0.00 | €0.00 |
 | FULL_CHAIN | UK_PSR | first receiving account only | 2 | 2 | €24.29 | €24.29 | €0.00 | €0.00 |
 | FULL_CHAIN | EU_PSR_PROVISIONAL | first receiving account only | 2 | 2 | €24.29 | €0.00 | €24.29 | €0.00 |
 | FULL_CHAIN | NO_REFUND | first receiving account only | 2 | 0 | €24.29 | €24.29 | €0.00 | €0.00 |
 | FULL_CHAIN | BR_MED | along the traced path | 2 | 0 | €24.29 | €24.29 | €0.00 | €0.00 |
+| FULL_CHAIN | US_REG_E | first receiving account only | 2 | 0 | €24.29 | €24.29 | €0.00 | €0.00 |
 
 Sensitivity checks. Each row changes one or two assumptions; they are tests of the
 rules, not readings of them.

@@ -24,7 +24,7 @@ code, and no number in it is typed by hand. Over the ten seeds (minimum / median
 | Normal payments warned or blocked | 0% | 3.1% / 5.3% / 7.4% | 3.1% / 5.3% / 7.4% | 3.1% / 5.3% / 7.4% |
 | Normal payments held back by the receiving bank | 0% | 0% | 0% | 0.6% / 0.7% / 0.8% |
 | Victims' share under the UK rules | 2.4% / 16.9% / 25.9% | 0.3% / 3.8% / 11.4% | 0.0% / 0.4% / 4.0% | 0.0% / 0.1% / 1.0% |
-| Victims' share with no refund rule | 52.2% / 75.0% / 87.5% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.9% / 10.4% |
+| Victims' share with no refund rule, which is also the US federal outcome | 52.2% / 75.0% / 87.5% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.9% / 10.4% |
 | Victims' share under Brazil's MED | 49.3% / 63.0% / 82.7% | 6.9% / 17.8% / 32.5% | 0.0% / 6.5% / 18.7% | 0.0% / 0.8% / 10.4% |
 | Victims' share under the EU Council text | 0% | 0% | 0% | 0.0% / 0.0% / 1.0% |
 
@@ -35,7 +35,9 @@ legitimate large first payments to newly opened accounts.
 
 The UK rules move most of the loss to the banks. Brazil's MED makes no bank pay, but when
 nothing is scored its recovery along the traced path leaves victims with a smaller share than
-the no-refund baseline, which recovers only from the first receiving account.
+the no-refund baseline, which recovers only from the first receiving account. US federal rules
+(Regulation E) protect consumers only against transfers they did not initiate, so for these
+scams the US outcome is the no-refund baseline.
 
 Under the EU Payment Services Regulation as the Council adopted it at first reading (not in
 force), the victim's bank carries every loss unless both banks monitored the payment
@@ -379,7 +381,7 @@ pytest
 python -m echtzeit.scenario_report --seed 7 --spread-seeds 10 --out /tmp/scenarios-seed-7.md
 ```
 
-`pytest` should end with `322 passed, 4 skipped`; the four skipped tests need the ISO XSD
+`pytest` should end with `323 passed, 4 skipped`; the four skipped tests need the ISO XSD
 files (see Limits). The report command writes to `/tmp` so the committed results in
 `docs/results/` stay as they are; only its timing lines should differ from them.
 
@@ -538,6 +540,8 @@ code from them is copied into the repository.
   for Q1 2026, for the reference figures in `echtzeit/calibration.py`.
 - Banco Central do Brasil: Resolução BCB nº 493 of 28 August 2025 and the Manual Operacional
   do DICT, version 8.5, section 20, for the MED funds recovery.
+- Regulation E, 12 CFR 1005.2(m) (eCFR), and the U.S. Faster Payments Council's Instant
+  Payments Fraud Dispute Resolution guiding principles (May 2026), for the US regime.
 
 For local schema validation the XSD files were downloaded from public GitHub repositories
 (`sebastienrousseau/pacs008` and `prog-nov/iso20022-messages-for-go`). Only the schema files

@@ -10,16 +10,16 @@ victim's bank (sending PSP) or the bank that holds the first mule's account (rec
 
 ## Regimes
 
-| Rule | `UK_PSR` | `EU_PSR_PROVISIONAL` | `NO_REFUND` | `BR_MED` |
-|---|---|---|---|---|
-| Status | in force since 7 October 2024 | Council position at first reading, adopted 29 October 2026, not in force | baseline | in force; funds recovery optional from 23 November 2025, mandatory from 2 February 2026 |
-| Who is protected | consumers, microenterprises (and charities, not simulated) | every payer for art. 87 and 68; consumers for art. 60 | nobody | nobody: MED returns blocked money, no PSP pays for the loss |
-| What moves the loss | any APP scam | a PSP that did not monitor (art. 87(3)); a payment executed despite justified suspicion (art. 68(2)); PSP impersonation through the PSP's channels (art. 60) | – | – |
-| Cap per claim | £85,000 | none | – | – |
-| Excess | optional, up to £100 | none | – | – |
-| Who pays | sending and receiving PSP, 50:50 | the payer's PSP | – | – |
-| Recovery reach | first receiving account | first receiving account | first receiving account | along the traced path |
-| Recovered money | shared by the split, PSPs keep no more than they paid, the rest to the victim | to the payer's PSP | to the victim | to the victim |
+| Rule | `UK_PSR` | `EU_PSR_PROVISIONAL` | `NO_REFUND` | `BR_MED` | `US_REG_E` |
+|---|---|---|---|---|---|
+| Status | in force since 7 October 2024 | Council position at first reading, adopted 29 October 2026, not in force | baseline | in force; funds recovery optional from 23 November 2025, mandatory from 2 February 2026 | in force (federal rules) |
+| Who is protected | consumers, microenterprises (and charities, not simulated) | every payer for art. 87 and 68; consumers for art. 60 | nobody | nobody: MED returns blocked money, no PSP pays for the loss | consumers, but only for transfers they did not initiate; nobody in these scams |
+| What moves the loss | any APP scam | a PSP that did not monitor (art. 87(3)); a payment executed despite justified suspicion (art. 68(2)); PSP impersonation through the PSP's channels (art. 60) | – | – | – |
+| Cap per claim | £85,000 | none | – | – | – |
+| Excess | optional, up to £100 | none | – | – | – |
+| Who pays | sending and receiving PSP, 50:50 | the payer's PSP | – | – | – |
+| Recovery reach | first receiving account | first receiving account | first receiving account | along the traced path | first receiving account |
+| Recovered money | shared by the split, PSPs keep no more than they paid, the rest to the victim | to the payer's PSP | to the victim | to the victim | to the victim |
 
 ## Recovery reach
 
@@ -31,6 +31,15 @@ the other regimes use the second. This understates what cooperating banks may re
 UK and the EU, and it is a modelling choice, not a statement about any bank.
 
 ## Sources
+
+US: Regulation E, 12 CFR 1005.2(m), read on eCFR. An unauthorised electronic fund transfer is
+one initiated by a person other than the consumer without actual authority. A payment the
+consumer initiates after being deceived is therefore not covered. The U.S. Faster Payments
+Council (Instant Payments Fraud Dispute Resolution, May 2026) states that RTP and FedNow rules
+address unauthorised fraud and that fraudulently induced authorised payments fall into
+regulatory gaps. Voluntary refund policies of banks or networks, state law and UCC Article 4A
+for business payments are not modelled. For the simulated scams `US_REG_E` gives the same
+result as `NO_REFUND`; it is listed so the baseline carries its real-world name.
 
 UK (all from the Payment Systems Regulator): the consumer page on APP fraud reimbursement
 protections (scope, start date, cap, excess, exceptions), policy statement PS24/7 (cap of

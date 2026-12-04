@@ -291,7 +291,51 @@ BR_MED = Regime(
     ),
 )
 
-REGIMES = (UK_PSR, EU_PSR_PROVISIONAL, NO_REFUND, BR_MED)
+US_REG_E = Regime(
+    code="US_REG_E",
+    name="United States federal rules (Regulation E)",
+    status=Status.IN_FORCE,
+    # Regulation E protects consumers against unauthorised transfers only. In every simulated
+    # scam the victim initiates the payment, so no simulated case is covered.
+    covered_victims=frozenset(),
+    covered_kinds=frozenset(),
+    cap_cents=None,
+    max_excess_cents=0,
+    receiving_share=Decimal(0),
+    receiving_deduction_without_excess_cents=0,
+    recovery=Recovery.FIRST_HOP,
+    method=Method.NONE,
+    sources=(
+        Source(
+            "Regulation E (Electronic Fund Transfers), 12 CFR 1005.2(m), via eCFR",
+            "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.2",
+            True,
+            "an unauthorised electronic fund transfer is one initiated by a person other than "
+            "the consumer without actual authority; a payment the consumer initiates after being "
+            "deceived is not one",
+        ),
+        Source(
+            "U.S. Faster Payments Council, Instant Payments Fraud Dispute Resolution: Guiding "
+            "Principles for the U.S., May 2026",
+            "https://fasterpaymentscouncil.org/userfiles/2080/FSWG_Instant%20Payments%20Fraud%20Dispute%20Resolution_05-15-2026%20Final.pdf",
+            False,
+            "RTP and FedNow rules address unauthorised fraud, applying Regulation E for "
+            "consumers; fraudulently induced authorised payments fall into regulatory gaps",
+        ),
+    ),
+    notes=(
+        (
+            "Federal rules only, as read on 4 December 2026. Voluntary bank or network refund "
+            "policies, state law, and UCC Article 4A for business payments are not modelled."
+        ),
+        (
+            "Applied as a what-if to euro payments; US rails use dollars and routing numbers, "
+            "not IBANs. For the simulated scams the outcome equals NO_REFUND."
+        ),
+    ),
+)
+
+REGIMES = (UK_PSR, EU_PSR_PROVISIONAL, NO_REFUND, BR_MED, US_REG_E)
 
 
 @dataclass(frozen=True)
