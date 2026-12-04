@@ -284,9 +284,11 @@ class _Run:
         self.keys += 1
         return f"{prefix}-{self.keys}"
 
-    def open_account(self, name: str) -> _Party:
+    def open_account(self, name: str, *, not_at: str | None = None) -> _Party:
         self.accounts += 1
         bic = BANKS[self.accounts % len(BANKS)]
+        if bic == not_at:
+            bic = BANKS[(self.accounts + 1) % len(BANKS)]
         iban = make_german_iban(str(self.accounts))
         return _Party(self.ledger.create_account(name, iban=iban, bic=bic), name, iban, bic)
 
@@ -564,12 +566,16 @@ class _Run:
 
     # -- scams -------------------------------------------------------------------------------
 
-    def new_mule(self, case_id: str, level: int) -> _Party:
+    def new_mule(self, case_id: str, level: int, payer_bic: str) -> _Party:
         # A generator of its own, so creating a mule never shifts the draws of the shared one.
         # (A second-level mule exists only if the first payment went through, which differs
         # between policies.) String seeds are hashed with SHA-512, so this is reproducible.
         rng = random.Random(f"{self.cfg.seed}-{case_id}-{level}")  # nosec B311
-        mule = self.open_account(f"{rng.choice(FIRST_NAMES)} {rng.choice(SURNAMES)}")
+        # Always at another bank than the payer: on-us scams are out of scope, because the
+        # regimes modelled here split costs between two banks, and the UK rules do not cover
+        # payments that stay inside one bank (PSR PS23/3, para. 2.21).
+        name = f"{rng.choice(FIRST_NAMES)} {rng.choice(SURNAMES)}"
+        mule = self.open_account(name, not_at=payer_bic)
         if _draw(self.cfg.seed, case_id, level, "established") < self.cfg.mule_is_established:
             history = self.cfg.start - timedelta(days=20)
             self.fund(mule, rng.randint(10_000, 150_000), history)
@@ -605,7 +611,7 @@ class _Run:
             moment = cfg.start + timedelta(
                 days=rng.randrange(cfg.days), hours=rng.randint(9, 19), minutes=rng.randint(0, 59)
             )
-            mule = self.new_mule(case_id, 1)
+            mule = self.new_mule(case_id, 1, victim.bic)
             share = rng.uniform(0.5, 1.0)
             target = self._calibrated_amount(rng)
             if _draw(cfg.seed, case_id, "name") < cfg.fraudster_gives_mule_name:
@@ -633,7 +639,7 @@ class _Run:
             moment = cfg.start + timedelta(
                 days=rng.randrange(cfg.days), hours=rng.randint(9, 17), minutes=rng.randint(0, 59)
             )
-            mule = self.new_mule(case_id, 1)
+            mule = self.new_mule(case_id, 1, business.bic)
             cents = self._calibrated_amount(rng) or rng.randint(80_000, 600_000)
             micro = _draw(cfg.seed, "microenterprise", business.name) < cfg.microenterprise_share
             victim_type = "MICROENTERPRISE" if micro else "OTHER_BUSINESS"
@@ -712,7 +718,7 @@ class _Run:
         if level == 1 and _draw(cfg.seed, case.case_id, "second level") < cfg.second_mule_level:
 
             def forward() -> None:
-                second = self.new_mule(case.case_id, 2)
+                second = self.new_mule(case.case_id, 2, mule.bic)
                 _, uetr, _ = self.instant_payment(
                     mule, second, second.name, amount, Actor.MULE, (case.case_id, "forward")
                 )

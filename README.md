@@ -329,14 +329,13 @@ Scenarios, scoring and liability:
   not in force and may still change. Its "objectively justified reasons to suspect fraud" are
   not defined in numbers, so mapping them to risk rules is this project's interpretation.
   Only `BR_MED` counts recovery along the traced path. The other regimes count only the first
-  receiving account, which understates what cooperating banks may recover.
-- The victim and the first mule are given banks independently, so about a third of executed
-  scam payments are between two accounts of the same bank (78 of 240 with policy `NONE`, seeds 1
-  to 10).
-  The liability tables still split such a case between a sending and a receiving role, so
-  "sending PSP" and "receiving PSP" are roles, not necessarily two institutions. Claim deadlines, vulnerability assessments
-  and several other rules are not modelled. The list is in
+  receiving account, which understates what cooperating banks may recover. Claim deadlines,
+  vulnerability assessments and several other rules are not modelled. The list is in
   [liability.md](docs/design/liability.md).
+- Scams where the mule's account is at the victim's own bank ("on us") are out of scope: every
+  scam payment and every mule forward goes to another bank. The regimes modelled here split
+  costs between two banks, and the UK rules do not cover payments that stay inside one bank,
+  although the PSR expects banks to reimburse them the same way (PSR PS23/3, para. 2.21).
 
 HTTP API:
 
@@ -372,7 +371,7 @@ pytest
 python -m echtzeit.scenario_report --seed 7 --spread-seeds 10 --out /tmp/scenarios-seed-7.md
 ```
 
-`pytest` should end with `321 passed, 4 skipped`; the four skipped tests need the ISO XSD
+`pytest` should end with `322 passed, 4 skipped`; the four skipped tests need the ISO XSD
 files (see Limits). The report command writes to `/tmp` so the committed results in
 `docs/results/` stay as they are; only its timing lines should differ from them.
 
@@ -512,8 +511,8 @@ code from them is copied into the repository.
 - EPC FAQ *Clarifications about the provision of VOP-services for bulk files*: the four
   Verification of Payee outcomes.
 - Payment Systems Regulator: the consumer page on APP fraud reimbursement protections, policy
-  statement PS24/7, the APP scams overview and the policy clarifications page, for the UK
-  regime.
+  statements PS23/3 (para. 2.21 on payments inside one bank) and PS24/7, the APP scams
+  overview and the policy clarifications page, for the UK regime.
 - Council of the EU: position at first reading on the Payment Services Regulation (document
   8543/26, 21 October 2026), the final compromise text (8221/26) and the press release of 27
   November 2025, for the EU regime (art. 27, 50, 60, 68, 73 and 87).

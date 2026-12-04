@@ -198,3 +198,29 @@ def test_held_back_cases_match_the_receiving_banks_rejections(tmp_path):
         sent = case.decision in (None, "ALLOW") or case.warned_and_ignored
         in_log = (iban[case.victim_id], case.attempted_cents) in refused
         assert case.held_back == (sent and in_log), case.case_id
+
+
+def test_every_scam_payment_goes_to_another_bank(tmp_path):
+    """On-us scams are out of scope: the regimes modelled here split costs between two banks.
+
+    PSR PS23/3 para. 2.21: on-us payments do not run through a payment system the PSR regulates.
+    Checked for the victim's payment and for a first mule's forward to a second mule.
+    """
+    import sqlite3
+
+    path = tmp_path / "s.db"
+    result = simulate(Policy.NONE, ScenarioConfig(seed=7), db_url=f"sqlite:///{path}")
+    with sqlite3.connect(path) as db:
+        rows = db.execute(
+            """SELECT t.uetr, t.debtor_id, t.creditor_id, d.bic, c.bic, c.kind FROM transfers t
+               JOIN accounts d ON d.id = t.debtor_id JOIN accounts c ON c.id = t.creditor_id"""
+        ).fetchall()
+    scam_uetrs = {c.uetr for c in result.cases if c.uetr}
+    first_mules = {creditor for uetr, _, creditor, *_ in rows if uetr in scam_uetrs}
+    hops = [
+        (debtor_bic, creditor_bic)
+        for uetr, debtor, _, debtor_bic, creditor_bic, kind in rows
+        if uetr in scam_uetrs or (debtor in first_mules and kind != "SYSTEM")
+    ]
+    assert len(hops) > len(scam_uetrs)  # second-level forwards are included
+    assert all(debtor != creditor for debtor, creditor in hops)

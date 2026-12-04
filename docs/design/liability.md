@@ -39,6 +39,10 @@ clarifications page. The clarifications settle three details used here:
 
 - With mule accounts, only the payment from the victim to the first mule is in scope, and the
   first mule's PSP is the receiving PSP.
+- Payments that stay inside one bank ("on us") are outside the PSR's powers, because they do
+  not run through a payment system designated to it; the PSR expects banks to reimburse them
+  in the same way ([PS23/3](https://www.psr.org.uk/publications/policy-statements/ps233-fighting-authorised-push-payment-fraud-a-new-reimbursement-requirement/),
+  para. 2.21). The simulation therefore always places mule accounts at another bank.
 - Repatriated funds are shared between the PSPs by their split, and PSPs should not keep more
   than their losses.
 - When the sending PSP does not deduct the excess, the receiving PSP may lower its
