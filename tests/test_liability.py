@@ -5,6 +5,7 @@ import pytest
 
 from echtzeit.liability import (
     BR_MED,
+    DE_BGB,
     EU_PSR_PROVISIONAL,
     NO_REFUND,
     REGIMES,
@@ -292,3 +293,15 @@ def test_us_rules_leave_an_authorised_scam_with_the_victim():
         us, none = allocate(c, US_REG_E, DEFAULT), allocate(c, NO_REFUND, DEFAULT)
         assert not us.covered and us.refunded_cents == 0
         assert (us.victim_cents, us.loss_cents) == (none.victim_cents, none.loss_cents)
+
+
+def test_german_law_today_leaves_an_authorised_scam_with_the_victim():
+    """BGB section 675j: a payment the payer consented to is authorised; the refund duty of
+    section 675u covers only unauthorised payments, so nothing is refunded here."""
+    assert DE_BGB in REGIMES and DE_BGB.status is Status.IN_FORCE
+    assert {"675j", "675u"} <= {s.url.rsplit("__", 1)[-1][:4] for s in DE_BGB.sources}
+    assert all(s.primary and "gesetze-im-internet.de" in s.url for s in DE_BGB.sources)
+    for c in (case(), case(recovered_cents=120_000), case(kind="INVOICE_IBAN_CHANGE")):
+        de, none = allocate(c, DE_BGB, DEFAULT), allocate(c, NO_REFUND, DEFAULT)
+        assert not de.covered and de.refunded_cents == 0
+        assert (de.victim_cents, de.loss_cents) == (none.victim_cents, none.loss_cents)

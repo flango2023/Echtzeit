@@ -10,16 +10,16 @@ victim's bank (sending PSP) or the bank that holds the first mule's account (rec
 
 ## Regimes
 
-| Rule | `UK_PSR` | `EU_PSR_PROVISIONAL` | `NO_REFUND` | `BR_MED` | `US_REG_E` |
-|---|---|---|---|---|---|
-| Status | in force since 7 October 2024 | Council position at first reading, adopted 29 October 2026, not in force | baseline | in force; funds recovery optional from 23 November 2025, mandatory from 2 February 2026 | in force (federal rules) |
-| Who is protected | consumers, microenterprises (and charities, not simulated) | every payer for art. 87 and 68; consumers for art. 60 | nobody | nobody: MED returns blocked money, no PSP pays for the loss | consumers, but only for transfers they did not initiate; nobody in these scams |
-| What moves the loss | any APP scam | a PSP that did not monitor (art. 87(3)); a payment executed despite justified suspicion (art. 68(2)); PSP impersonation through the PSP's channels (art. 60) | – | – | – |
-| Cap per claim | £85,000 | none | – | – | – |
-| Excess | optional, up to £100 | none | – | – | – |
-| Who pays | sending and receiving PSP, 50:50 | the payer's PSP | – | – | – |
-| Recovery reach | first receiving account | first receiving account | first receiving account | along the traced path | first receiving account |
-| Recovered money | shared by the split, PSPs keep no more than they paid, the rest to the victim | to the payer's PSP | to the victim | to the victim | to the victim |
+| Rule | `UK_PSR` | `EU_PSR_PROVISIONAL` | `NO_REFUND` | `BR_MED` | `US_REG_E` | `DE_BGB` |
+|---|---|---|---|---|---|---|
+| Status | in force since 7 October 2024 | Council position at first reading, adopted 29 October 2026, not in force | baseline | in force; funds recovery optional from 23 November 2025, mandatory from 2 February 2026 | in force (federal rules) | in force (BGB, transposing PSD2) |
+| Who is protected | consumers, microenterprises (and charities, not simulated) | every payer for art. 87 and 68; consumers for art. 60 | nobody | nobody: MED returns blocked money, no PSP pays for the loss | consumers, but only for transfers they did not initiate; nobody in these scams | every payer, but only for payments without consent; nobody in these scams |
+| What moves the loss | any APP scam | a PSP that did not monitor (art. 87(3)); a payment executed despite justified suspicion (art. 68(2)); PSP impersonation through the PSP's channels (art. 60) | – | – | – | – |
+| Cap per claim | £85,000 | none | – | – | – | – |
+| Excess | optional, up to £100 | none | – | – | – | – |
+| Who pays | sending and receiving PSP, 50:50 | the payer's PSP | – | – | – | – |
+| Recovery reach | first receiving account | first receiving account | first receiving account | along the traced path | first receiving account | first receiving account |
+| Recovered money | shared by the split, PSPs keep no more than they paid, the rest to the victim | to the payer's PSP | to the victim | to the victim | to the victim | to the victim |
 
 ## Recovery reach
 
@@ -40,6 +40,16 @@ address unauthorised fraud and that fraudulently induced authorised payments fal
 regulatory gaps. Voluntary refund policies of banks or networks, state law and UCC Article 4A
 for business payments are not modelled. For the simulated scams `US_REG_E` gives the same
 result as `NO_REFUND`; it is listed so the baseline carries its real-world name.
+
+Germany today: the Bürgerliches Gesetzbuch, read on gesetze-im-internet.de. A payment is
+effective against the payer only with the payer's consent (section 675j). For an unauthorised
+payment the payer's PSP must refund it (section 675u); the payer is liable up to EUR 50, or in
+full after fraud or gross negligence (section 675v). An order cannot be revoked once the
+payer's PSP has received it (section 675p), and claims are excluded if not reported within 13
+months (section 676b). A scam payment the victim makes is consented to, so `DE_BGB` also gives
+the same result as `NO_REFUND`. Case law, damages for breached duties of care and the
+Verification of Payee rules of the Instant Payments Regulation are not modelled, and only the
+German transposition of the Directive was read.
 
 UK (all from the Payment Systems Regulator): the consumer page on APP fraud reimbursement
 protections (scope, start date, cap, excess, exceptions), policy statement PS24/7 (cap of

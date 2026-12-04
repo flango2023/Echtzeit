@@ -9,17 +9,18 @@ take it back on its own. When a customer is tricked into
 paying a scammer, someone carries the loss: the customer, the customer's bank, or the bank
 that holds the mule account. The answer now depends on the rules in force. The UK splits most
 losses between the two banks, the EU is negotiating new rules, Brazil relies on recovering
-the money, and US federal rules leave a scam payment the customer authorised with the customer. Prevention choices, such as scoring outgoing payments, freezing money or screening
+the money. US federal rules and German law today leave a scam payment the customer authorised
+with the customer. Prevention choices, such as scoring outgoing payments, freezing money or screening
 incoming payments, change both the loss and its split.
 
 ## What Echtzeit does
 
 Echtzeit simulates SEPA Instant payments between fictional banks. It runs a double-entry
 ledger, ISO 20022 `pacs.008` and `pacs.002` messages, payee-name checks, a transparent risk
-score, money mules, and tracing and freezing of stolen money. It then applies five regimes to
+score, money mules, and tracing and freezing of stolen money. It then applies six regimes to
 the same scam cases: the UK reimbursement rules, the EU Council's first-reading text of the
 Payment Services Regulation (adopted 29 October 2026, not in force), Brazil's MED, US federal
-rules (Regulation E), and no refund. Every published number is generated
+rules (Regulation E), German law today (BGB), and no refund. Every published number is generated
 by code from a fixed seed.
 
 ## What it shows (median over ten seeds)

@@ -335,7 +335,66 @@ US_REG_E = Regime(
     ),
 )
 
-REGIMES = (UK_PSR, EU_PSR_PROVISIONAL, NO_REFUND, BR_MED, US_REG_E)
+
+def _bgb(section: str, supports: str) -> Source:
+    return Source(
+        f"Bürgerliches Gesetzbuch, section {section}, via gesetze-im-internet.de",
+        f"https://www.gesetze-im-internet.de/bgb/__{section}.html",
+        True,
+        supports,
+    )
+
+
+DE_BGB = Regime(
+    code="DE_BGB",
+    name="Germany today (BGB, transposing the Payment Services Directive 2)",
+    status=Status.IN_FORCE,
+    # The refund duty covers unauthorised payments only. In every simulated scam the victim
+    # consents to the payment, so no simulated case is covered.
+    covered_victims=frozenset(),
+    covered_kinds=frozenset(),
+    cap_cents=None,
+    max_excess_cents=0,
+    receiving_share=Decimal(0),
+    receiving_deduction_without_excess_cents=0,
+    recovery=Recovery.FIRST_HOP,
+    method=Method.NONE,
+    sources=(
+        _bgb(
+            "675j",
+            "a payment is effective against the payer only with the payer's consent "
+            "(authorisation)",
+        ),
+        _bgb(
+            "675u",
+            "for an unauthorised payment the payer's PSP must refund the amount by the "
+            "end of the next business day",
+        ),
+        _bgb(
+            "675v",
+            "for unauthorised payments the payer is liable up to EUR 50, or in full "
+            "after fraud or gross negligence",
+        ),
+        _bgb("675p", "a payment order cannot be revoked once the payer's PSP has received it"),
+        _bgb(
+            "676b",
+            "claims about unauthorised payments are excluded if not reported within 13 months",
+        ),
+    ),
+    notes=(
+        (
+            "Statutes only, as read on 4 December 2026. Case law, damages claims for breached "
+            "duties of care, and the Verification of Payee rules of the Instant Payments "
+            "Regulation are not modelled; every simulated payment gets a payee-name check."
+        ),
+        (
+            "Other EU countries transpose the same Directive, but only the German text was read. "
+            "For the simulated scams the outcome equals NO_REFUND."
+        ),
+    ),
+)
+
+REGIMES = (UK_PSR, EU_PSR_PROVISIONAL, NO_REFUND, BR_MED, US_REG_E, DE_BGB)
 
 
 @dataclass(frozen=True)
