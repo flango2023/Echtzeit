@@ -12,6 +12,28 @@ a payment scheme or real customer data.
 A one-page summary for bank and fintech teams: [brief-for-banks.md](docs/brief-for-banks.md)
 (also as [PDF](docs/brief-for-banks.pdf)).
 
+## Try it in two minutes
+
+Python 3.12 or later is needed (see [Run](#run) for macOS notes). The demo needs only the two
+core dependencies and no server:
+
+```bash
+git clone https://github.com/flango2023/Echtzeit.git
+cd Echtzeit
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+python -m echtzeit.demo
+```
+
+It runs a fictional story in a temporary database: a normal payment, then a "safe account"
+scam that the risk score rates 100 and would block. The scam is then sent as a bank without
+scoring would send it, the money is traced and frozen after the victim reports it, and the
+same case is shared between victim and banks under each regime. The output is deterministic
+apart from the payment identifiers (UETR). It is one illustrative case, not a result.
+
+![How a payment moves through Echtzeit](docs/images/architecture.png)
+
+
 ## Results in short
 
 Seed 7 in detail, plus a spread over seeds 1 to 10:
@@ -76,6 +98,8 @@ is an assumption, and the results file lists all of them.
 | `src/echtzeit/api/` | The HTTP API: endpoints, API keys and roles, rate limits, and the launcher with its TLS and key checks. |
 | `tests/` | The pytest suite, one file per module area, plus shared fixtures (`conftest.py`, `helpers.py`). |
 | `docs/brief-for-banks.md`, `.pdf` | A one-page summary for bank and fintech teams; the PDF is printed from the Markdown file. |
+| `docs/images/` | The architecture image shown above. |
+| `src/echtzeit/demo.py` | The two-minute demo, run with `python -m echtzeit.demo`; a test keeps it working. |
 | `docs/design/` | Design notes: holds and tracing, scenarios and scoring, liability regimes, threat model. |
 | `docs/results/` | The generated results for seed 7. Produced by `echtzeit.scenario_report`; not edited by hand. |
 | `.github/workflows/` | CI: lint, tests on Python 3.12 to 3.14 (plain and encrypted database), `bandit` and `pip-audit`. |
@@ -383,7 +407,7 @@ pytest
 python -m echtzeit.scenario_report --seed 7 --spread-seeds 10 --out /tmp/scenarios-seed-7.md
 ```
 
-`pytest` should end with `324 passed, 4 skipped`; the four skipped tests need the ISO XSD
+`pytest` should end with `325 passed, 4 skipped`; the four skipped tests need the ISO XSD
 files (see Limits). The report command writes to `/tmp` so the committed results in
 `docs/results/` stay as they are; only its timing lines should differ from them.
 
